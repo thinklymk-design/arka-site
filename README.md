@@ -1,7 +1,7 @@
 # arka-site
 
 Le site vitrine [arkawatch.com](https://arkawatch.com) : une page HTML statique, sans build
-(design « Constellation » : un champ de points à explorer, polices Google Fonts),
+(design « objet de lumière » : un nuage de particules qui change de forme au défilement, police Inter),
 en français, allemand et anglais, servie par un conteneur `nginx` derrière un Traefik existant.
 
 ```
@@ -13,7 +13,8 @@ public/                    les pages générées (/, /de/, /en/) — seul dossie
 deploy/docker-compose.yml  les conteneurs (lecture seule, aucun port publié)
 deploy/signup/app.py       la liste d'attente : POST /api/inscription → /opt/arka-data/inscriptions.csv
 deploy/.env.example        ARKA_DOMAIN=<domaine>
-archive/v1/index.html      la version précédente (hors ligne, gardée pour mémoire)
+archive/v1/, archive/v2-constellation/   les versions précédentes (hors ligne, gardées pour mémoire)
+deploy/nginx.conf          nginx : HSTS, redirections relatives, 404 → accueil
 ```
 
 ## Modifier le site
@@ -27,12 +28,11 @@ Aperçu local : `python3 -m http.server 5500 --directory public`, puis http://lo
 
 ## Mobile
 
-Sous 760 px de large, la page affiche `#mob` (maquette « L'application des collectionneurs
-de montres ») : un seul écran à 7 étapes (intro où les points dessinent le logo, flèches,
-glissement du doigt), une vue « Maisons » propre au mobile (`#maisons`) et une feuille
-« Être prévenu ». La scène du bureau (`#stage`) y est masquée et ne dessine rien. Textes dans
-la section `mobile` des JSON ; la vue Maisons reprend ceux de `partners`. L'inscription ouvre
-pour l'instant un e-mail prérempli (HubSpot à brancher).
+Une seule page, responsive. Sous 860 px, le panorama horizontal (7 écrans) devient une suite
+d'écrans verticaux ; sous 700 px, le nuage compte 1500 points et le rendu est allégé.
+Liste d'attente : POST /api/inscription (repli sur un e-mail prérempli si le service ne
+répond pas). Question : e-mail prérempli vers contact@arkawatch.com. Avancement affiché :
+constante `PROGRESS` dans `src/index.html`.
 
 ## Langues
 
