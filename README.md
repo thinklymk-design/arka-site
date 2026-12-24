@@ -106,7 +106,12 @@ Après un changement de `app.py` : `docker restart arka-signup`.
 
 - **Retirer** : `docker compose down` dans `/opt/arka-site-src/deploy`, puis supprimer le dossier
   (et `/opt/arka-data` une fois la liste récupérée).
-- **Changer de serveur** : refaire « Mettre en ligne » sur le nouveau, puis pointer le DNS.
+- **Passer sur le serveur ARKA** (Infomaniak, derrière le Caddy de l'app) : depuis le Mac,
+  `bash deploy/move-to-arka.sh <accès-ssh-ancien> <accès-ssh-arka>` reprend la liste d'attente et
+  lance le site ; l'ancien n'est pas touché. Puis pointer le DNS de `@` et `www`. Ordre complet :
+  `docs/deploiement.md` du dépôt de l'app.
+- **Mettre à jour sur le serveur ARKA** : `cd /opt/arka-site-src && sudo git pull`, et
+  `docker restart arka-site` après un changement de `deploy/nginx.conf`.
 - **Changer de propriétaire GitHub** (transfert du dépôt) : GitHub redirige l'ancienne
   adresse ; pour la mettre à jour sur le serveur,
   `git -C /opt/arka-site-src remote set-url origin https://github.com/<nouveau>/arka-site.git`.
