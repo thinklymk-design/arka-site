@@ -107,5 +107,15 @@
     "eco": "L’écosystème",
     "subjectSignup": "Inscription — ARKA",
     "bodySignup": "Merci de me prévenir à l’ouverture d’Arka."
+  },
+  "invitation": {
+    "title": "Vous avez une invitation",
+    "lead": "Un membre d’Arka vous invite à réunir vos montres dans l’application.",
+    "code": "Votre code",
+    "open": "Ouvrir dans l’application",
+    "copy": "Copier le code",
+    "copied": "Code copié",
+    "soon": "Pas encore l’application ? Elle n’est pas encore publique. Gardez ce code : vous le saisirez en créant votre compte.",
+    "list": "Rejoindre la liste d’attente"
   }
 }

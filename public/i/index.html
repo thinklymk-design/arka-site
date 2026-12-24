@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arka</title>
+<meta property="og:title" content="Vous avez une invitation">
+<meta property="og:site_name" content="ARKA">
+<meta property="og:image" content="https://arkawatch.com/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.1.0/index.min.css">
+<style>
+:root{color-scheme:dark;--ink:#f5f5f7;--body:#a1a1a6;--red:#e0102f}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;background:#000;color:var(--ink);font:300 17px/1.5 'Inter Variable',-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;max-width:460px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 24px max(40px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.mark{width:132px;height:auto;overflow:visible;margin-bottom:52px}
+h1{font-size:clamp(32px,9vw,44px);font-weight:200;letter-spacing:-.03em;line-height:1.08}
+.dot{color:var(--red)}
+p{color:var(--body)}
+.lead{margin-top:16px;max-width:32ch}
+.card{width:100%;margin-top:36px;padding:22px 20px 24px;border-radius:22px;background:#111115;border:1px solid rgba(255,255,255,.1)}
+.card span{display:block;font-size:14px;color:var(--body)}
+.card b{display:block;margin-top:6px;font-size:clamp(24px,7.4vw,30px);font-weight:300;letter-spacing:-.01em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+button,.open{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border-radius:999px;font-family:inherit;font-size:17px;font-weight:300;line-height:1.2;text-decoration:none;cursor:pointer}
+.open{background:var(--ink);color:#000;margin-top:20px}
+button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.22)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.note{margin-top:28px;font-size:15px;max-width:36ch}
+.note a{color:var(--ink);text-underline-offset:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<svg class="mark" viewBox="-12 -12 718 174" fill="none" stroke="#f5f5f7" stroke-width="13" stroke-linecap="square" role="img" aria-label="Arka"><defs><clipPath id="b"><rect x="-40" y="-6.5" width="780" height="163"/></clipPath><clipPath id="a"><rect x="-40" y="-80" width="780" height="236.5"/></clipPath></defs><g clip-path="url(#a)"><path d="M0 150L62 0L124 150"/><path d="M520 150L582 0L644 150"/></g><g clip-path="url(#b)"><path d="M180 150V0h58c44 0 58 22 58 42 0 22-14 42-58 42h-58"/><path stroke-linecap="butt" d="M232 84L310.3 160"/><path d="M360 0v150"/><path stroke-linecap="butt" d="M472.9 -10L362 92"/><path stroke-linecap="butt" d="M398 58L473.4 160"/></g><circle cx="672" cy="139" r="15" fill="#e0102f" stroke="none"/></svg>
+<h1><span data-t="title">Vous avez une invitation</span><span class="dot">.</span></h1>
+<p class="lead" data-t="lead">Un membre d’Arka vous invite à réunir vos montres dans l’application.</p>
+<div class="card" id="card" hidden><span data-t="code">Votre code</span><b id="code" translate="no"></b></div>
+<a class="open" id="open" hidden data-t="open">Ouvrir dans l’application</a>
+<button type="button" id="copy" hidden data-t="copy">Copier le code</button>
+<p class="note"><span data-t="soon">Pas encore l’application ? Elle n’est pas encore publique. Gardez ce code : vous le saisirez en créant votre compte.</span> <a id="home" href="/" data-t="list">Rejoindre la liste d’attente</a></p>
+</main>
+<script>
+(function () {
+  var T = {"fr": {"title": "Vous avez une invitation", "lead": "Un membre d’Arka vous invite à réunir vos montres dans l’application.", "code": "Votre code", "open": "Ouvrir dans l’application", "copy": "Copier le code", "copied": "Code copié", "soon": "Pas encore l’application ? Elle n’est pas encore publique. Gardez ce code : vous le saisirez en créant votre compte.", "list": "Rejoindre la liste d’attente"}, "de": {"title": "Sie sind eingeladen", "lead": "Ein Arka-Mitglied lädt Sie ein, Ihre Uhren in der App zu vereinen.", "code": "Ihr Code", "open": "In der App öffnen", "copy": "Code kopieren", "copied": "Code kopiert", "soon": "Noch keine App? Sie ist noch nicht öffentlich. Bewahren Sie diesen Code auf: Sie geben ihn beim Erstellen Ihres Kontos ein.", "list": "Auf die Warteliste"}, "en": {"title": "You’re invited", "lead": "An Arka member invites you to bring your watches together in the app.", "code": "Your code", "open": "Open in the app", "copy": "Copy the code", "copied": "Code copied", "soon": "No app yet? It isn’t public yet. Keep this code: you’ll enter it when you create your account.", "list": "Join the waiting list"}}, L = ['fr', 'de', 'en'], lang = null, $ = function (id) { return document.getElementById(id); };
+  try { lang = localStorage.getItem('arka-lang'); } catch (e) {}
+  if (L.indexOf(lang) < 0) {
+    lang = null;
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length && !lang; i++) { var p = String(ls[i]).slice(0, 2).toLowerCase(); if (L.indexOf(p) > -1) lang = p; }
+  }
+  lang = lang || 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = T[lang][n.dataset.t]; });
+  $('home').href = (lang === 'fr' ? '/' : '/' + lang + '/') + '#attente';
+
+  /* The same shape the app accepts; anything else goes home. */
+  var m = /^\/i\/([a-z0-9]{1,20}-[a-z0-9]{4})\/?$/i.exec(location.pathname);
+  if (!m) { location.replace('/'); return; }
+  var code = m[1].toLowerCase();
+  $('code').textContent = code;
+  $('card').hidden = false;
+  if (/iPhone|iPod|iPad/.test(navigator.userAgent)) { $('open').href = 'arka://i/' + code; $('open').hidden = false; }
+  if (navigator.clipboard) {
+    $('copy').hidden = false;
+    $('copy').addEventListener('click', function () {
+      navigator.clipboard.writeText(code).then(function () {
+        $('copy').textContent = T[lang].copied;
+        setTimeout(function () { $('copy').textContent = T[lang].copy; }, 2000);
+      }, function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

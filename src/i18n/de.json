@@ -107,5 +107,15 @@
     "eco": "Das Ökosystem",
     "subjectSignup": "Anmeldung – ARKA",
     "bodySignup": "Bitte benachrichtigen Sie mich, sobald Arka öffnet."
+  },
+  "invitation": {
+    "title": "Sie sind eingeladen",
+    "lead": "Ein Arka-Mitglied lädt Sie ein, Ihre Uhren in der App zu vereinen.",
+    "code": "Ihr Code",
+    "open": "In der App öffnen",
+    "copy": "Code kopieren",
+    "copied": "Code kopiert",
+    "soon": "Noch keine App? Sie ist noch nicht öffentlich. Bewahren Sie diesen Code auf: Sie geben ihn beim Erstellen Ihres Kontos ein.",
+    "list": "Auf die Warteliste"
   }
 }
