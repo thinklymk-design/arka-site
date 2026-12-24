@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KU5XQVL6LL.ch.arka.mobile"],
+        "components": [{ "/": "/i/*", "comment": "Invitations" }]
+      }
+    ]
+  }
+}

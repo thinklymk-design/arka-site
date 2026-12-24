@@ -7,6 +7,8 @@ en français, allemand et anglais, servie par un conteneur `nginx` derrière un 
 ```
 src/index.html             le gabarit de la page (repères {{section.cle}} à la place des textes)
 src/i18n/fr.json de.json en.json   tous les textes, une langue par fichier
+src/invitation.html        la page des liens d'invitation (/i/<code>), les trois langues dedans
+src/well-known/            le fichier qui dit à Apple d'ouvrir l'app sur ces liens
 src/static/                icônes, image de partage, robots.txt, manifeste — copiés dans public/
 build.py                   génère public/ (pages, copie de src/static/, sitemap.xml)
 public/                    les pages générées (/, /de/, /en/) — seul dossier servi, ne pas éditer
@@ -59,6 +61,18 @@ git clone --depth 1 https://github.com/thinklymk-design/arka-site.git /opt/arka-
 cd /opt/arka-site-src/deploy && echo 'ARKA_DOMAIN=<domaine>' > .env && docker compose up -d
 ```
 
+## Liens d'invitation
+
+`https://arkawatch.com/i/<code>` ouvre l'app ARKA si elle est installée, sinon la page
+`src/invitation.html` : le code, à copier, et la liste d'attente. Deux pièces :
+
+- `src/well-known/apple-app-site-association`, lu par Apple, porte l'identifiant d'équipe Apple de
+  l'éditeur (`KU5XQVL6LL`). **À changer si l'app passe sur le compte Apple de la société.**
+- `deploy/nginx.conf` sert ce fichier en JSON et la même page pour tous les codes.
+
+Le jour où l'app est sur l'App Store, remplacer la liste d'attente par le lien de l'App Store
+(clés `invitation.soon` et `invitation.list` des trois langues).
+
 ## Mettre à jour
 
 ```sh
@@ -66,7 +80,7 @@ cd /opt/arka-site-src && git pull
 ```
 
 Pas de redémarrage : le conteneur monte le dossier `public/` en entier et voit le nouveau
-fichier tout de suite.
+fichier tout de suite. Exception : après un changement de `deploy/nginx.conf`, `docker restart arka-site`.
 
 ## Liste d'attente
 

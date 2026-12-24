@@ -9,6 +9,8 @@ Le gabarit contient des repères :
   {{js}}               la section « js » du JSON, pour le script de la page
   {{lang}} {{pageUrl}} {{hreflang}}
 src/static/ est copié tel quel dans public/ ; public/sitemap.xml est généré.
+src/invitation.html devient public/i/index.html (une page, les trois langues dedans) et
+src/well-known/ est copié dans public/.well-known/ (l'app iPhone ouvre les liens /i/<code>).
 Aucune dépendance : bibliothèque standard de Python uniquement.
 """
 import html
@@ -91,6 +93,20 @@ def main():
     # Fichiers fixes (icônes, image de partage, robots.txt…) : copiés tels quels à la racine.
     for f in sorted((ROOT / 'src/static').iterdir()):
         shutil.copy(f, ROOT / 'public' / f.name)
+
+    # La page des liens d'invitation (/i/<code>) : le navigateur choisit la langue, le code vient de l'adresse.
+    texts = {lang: data[lang]['invitation'] for lang in LANGS}
+    page = (ROOT / 'src/invitation.html').read_text()
+    page = page.replace('{{texts}}', json.dumps(texts, ensure_ascii=False).replace('</', '<\\/'))
+    for key, text in texts[DEFAULT].items():
+        page = page.replace(f'{{{{{DEFAULT}.{key}}}}}', html.escape(text, quote=True))
+    if '{{' in page:
+        sys.exit('Repère inconnu dans src/invitation.html')
+    (ROOT / 'public/i').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'public/i/index.html').write_text(page)
+    shutil.copytree(ROOT / 'src/well-known', ROOT / 'public/.well-known', dirs_exist_ok=True)
+    print('public/i/index.html, public/.well-known/')
+
     # Plan du site pour les moteurs de recherche, avec les trois langues liées entre elles.
     alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{p}"/>' for l, p in LANGS.items())
     urls = ''.join(f'<url><loc>{SITE}/{p}</loc><lastmod>{date.today()}</lastmod>{alts}</url>' for p in LANGS.values())
