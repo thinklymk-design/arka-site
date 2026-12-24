@@ -11,15 +11,22 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 umask 077
 TMP="$(mktemp -d)"
-trap 'rm -f "$TMP/inscriptions.csv"; rmdir "$TMP"' EXIT
+# Une seule connexion par serveur : le mot de passe n'est demandé qu'une fois pour chacun.
+SHARE=(-o ControlMaster=auto -o "ControlPath=$TMP/%n" -o ControlPersist=120)
+finish() {
+  ssh "${SHARE[@]}" -O exit "$OLD" 2>/dev/null || true
+  ssh "${SHARE[@]}" -O exit "$NEW" 2>/dev/null || true
+  rm -rf "$TMP"
+}
+trap finish EXIT
 
 echo "→ Liste d'attente de l'ancien serveur"
-ssh "$OLD" 'if [ -f /opt/arka-data/inscriptions.csv ]; then cat /opt/arka-data/inscriptions.csv; fi' > "$TMP/inscriptions.csv"
+ssh -T "${SHARE[@]}" "$OLD" 'if [ -f /opt/arka-data/inscriptions.csv ]; then cat /opt/arka-data/inscriptions.csv; fi' > "$TMP/inscriptions.csv"
 echo "  $(grep -c '@' "$TMP/inscriptions.csv" || true) inscription(s)"
 
 echo "→ Envoi au serveur ARKA"
-REMOTE="$(ssh "$NEW" 'mktemp -d')"
-scp -q "$TMP/inscriptions.csv" "$HERE/install-arka.sh" "$NEW:$REMOTE/"
+REMOTE="$(ssh -T "${SHARE[@]}" "$NEW" 'mktemp -d')"
+scp -q "${SHARE[@]}" "$TMP/inscriptions.csv" "$HERE/install-arka.sh" "$NEW:$REMOTE/"
 
 echo "→ Installation (le mot de passe demandé est celui de ton compte sur le serveur ARKA)"
-ssh -t "$NEW" "sudo bash $REMOTE/install-arka.sh $REMOTE/inscriptions.csv; code=\$?; rm -f $REMOTE/inscriptions.csv $REMOTE/install-arka.sh; rmdir $REMOTE; exit \$code"
+ssh -t "${SHARE[@]}" "$NEW" "sudo bash $REMOTE/install-arka.sh $REMOTE/inscriptions.csv; code=\$?; rm -f $REMOTE/inscriptions.csv $REMOTE/install-arka.sh; rmdir $REMOTE; exit \$code"
