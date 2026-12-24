@@ -1,0 +1,58 @@
+# Site vitrine ARKA sur le serveur ARKA (Infomaniak) : le Caddy de l'app, déjà en place, tient le
+# HTTPS et relaie vers ces deux ports, joignables seulement depuis le serveur lui-même.
+# Installé et mis à jour par deploy/install-arka.sh.
+name: arka-site
+
+services:
+  arka-site:
+    image: nginx:1.30.5-alpine
+    container_name: arka-site
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    ports:
+      - '127.0.0.1:3102:80'
+    volumes:
+      - ../public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '5m'
+        max-file: '2'
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 64M
+
+  arka-signup:
+    image: python:3.13.16-alpine
+    container_name: arka-signup
+    restart: unless-stopped
+    read_only: true
+    user: '65534:65534'
+    command: ['python', '-u', '/app/app.py']
+    environment:
+      ALLOWED_ORIGINS: 'https://${ARKA_DOMAIN:?ARKA_DOMAIN manquant dans .env},https://www.${ARKA_DOMAIN}'
+    ports:
+      - '127.0.0.1:3103:8080'
+    volumes:
+      - ./signup/app.py:/app/app.py:ro
+      - ${ARKA_DATA:-/opt/arka-data}:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '1m'
+        max-file: '2'
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 32M
